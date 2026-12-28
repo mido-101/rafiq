@@ -1,0 +1,514 @@
+/* رفيق رمضان — design system
+   Type: IBM Plex Sans Arabic (self-hosted, subset). Quran: Noto Naskh Arabic (self-hosted).
+   Palette: deep green anchor, warm cream surfaces, gold as the single accent. */
+
+/* ---------------- fonts ---------------- */
+@font-face{font-family:"Plex Arabic";src:url("../fonts/ui-arabic-400.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011;}
+@font-face{font-family:"Plex Arabic";src:url("../fonts/ui-arabic-500.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011;}
+@font-face{font-family:"Plex Arabic";src:url("../fonts/ui-arabic-600.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011;}
+@font-face{font-family:"Plex Arabic";src:url("../fonts/ui-arabic-700.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011;}
+@font-face{font-family:"Plex Latin";src:url("../fonts/ui-latin-400.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212;}
+@font-face{font-family:"Plex Latin";src:url("../fonts/ui-latin-500.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212;}
+@font-face{font-family:"Plex Latin";src:url("../fonts/ui-latin-600.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212;}
+@font-face{font-family:"Plex Latin";src:url("../fonts/ui-latin-700.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212;}
+@font-face{font-family:"Quran Naskh";src:url("../fonts/quran-naskh.woff2") format("woff2");font-weight:400;font-display:swap;}
+
+/* ---------------- tokens ---------------- */
+:root{
+  --bg:#f5efe1;
+  --bg-2:#efe6d3;
+  --surface:#fffdf7;
+  --surface-2:#f0e7d6;
+  --ink:#12261f;
+  --ink-soft:#3a5147;
+  --muted:#5a6f65;
+  --line:#e3d7c2;
+  --line-strong:#d3c4a9;
+
+  --green-900:#07342a;
+  --green-700:#0b4f3c;
+  --green-600:#12735a;
+  --green-100:#e0efe7;
+  --on-green:#fffdf7;
+
+  --gold:#7d5b1c;
+  --gold-soft:#f2e6ca;
+  --danger:#9d3a2d;
+
+  --r-lg:22px;
+  --r-md:16px;
+  --r-sm:11px;
+  --shadow-sm:0 1px 2px rgba(18,38,31,.05), 0 2px 8px -4px rgba(18,38,31,.10);
+  --shadow-md:0 2px 4px rgba(18,38,31,.04), 0 12px 28px -16px rgba(18,38,31,.28);
+  --tab-h:62px;
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --host-badge-h:0px;
+
+  --ease:cubic-bezier(.2,.7,.3,1);
+  --fast:150ms;
+  --mid:240ms;
+
+  --font-ui:"Plex Arabic","Plex Latin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-quran:"Quran Naskh","Scheherazade New","Amiri Quran","Noto Naskh Arabic","Geeza Pro",serif;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --bg:#081210;
+    --bg-2:#0c1a15;
+    --surface:#0f1d18;
+    --surface-2:#152720;
+    --ink:#f2ede1;
+    --ink-soft:#c6d5cb;
+    --muted:#90a79b;
+    --line:#20332b;
+    --line-strong:#2b4238;
+
+    --green-900:#7ec9a9;
+    --green-700:#93d8bb;
+    --green-600:#aae4c9;
+    --green-100:#13251d;
+    --on-green:#06120e;
+
+    --gold:#dcb877;
+    --gold-soft:#241f13;
+    --danger:#e2907f;
+
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-md:0 2px 6px rgba(0,0,0,.35), 0 18px 36px -22px rgba(0,0,0,.9);
+  }
+}
+
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(120% 60% at 100% -10%, color-mix(in srgb, var(--green-600) 7%, transparent) 0%, transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--font-ui);
+  font-size:15px;
+  line-height:1.6;
+  font-feature-settings:"kern" 1;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+  transition:background-color var(--mid) var(--ease), color var(--mid) var(--ease);
+}
+button{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+svg{fill:currentColor;display:block}
+:focus-visible{outline:2px solid var(--green-600);outline-offset:2px;border-radius:6px}
+
+.app{
+  max-width:520px;margin:0 auto;min-height:100dvh;
+  padding-bottom:calc(var(--tab-h) + var(--safe-b) + 14px);
+  display:flex;flex-direction:column;
+}
+
+/* ---------------- top bar ---------------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:16px 16px 10px;position:sticky;top:0;z-index:20;
+  background:var(--bg);
+}
+.topbar::after{
+  content:'';position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;
+  background:linear-gradient(var(--bg), transparent);
+}
+.topbar__main{display:flex;flex-direction:column;min-width:0;gap:1px}
+.topbar__hijri{
+  font-size:15px;font-weight:600;color:var(--ink);
+  letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.topbar__greg{font-size:11.5px;color:var(--muted);font-weight:400}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;max-width:50%;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 12px;font-size:12.5px;font-weight:500;color:var(--ink-soft);
+  box-shadow:var(--shadow-sm);cursor:pointer;
+  transition:transform var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.chip:active{transform:scale(.97)}
+.chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip__icon{width:13px;height:13px;color:var(--green-600);flex:0 0 auto}
+
+/* ---------------- layout ---------------- */
+.main{flex:1;padding:2px 14px 6px}
+.view{display:flex;flex-direction:column;gap:12px}
+.view[hidden]{display:none}
+.view.is-entering{animation:viewIn var(--mid) var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:16px;box-shadow:var(--shadow-sm);
+}
+.card__head{margin-bottom:12px}
+.h2{font-size:14px;font-weight:600;letter-spacing:0}
+.label{font-size:11.5px;color:var(--muted);font-weight:500}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.fineprint{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.65}
+.row{display:flex;align-items:center}
+.row--between{justify-content:space-between}
+.row--gap{gap:12px}
+.grow{flex:1;min-width:0}
+.mt{margin-top:12px}
+.t-left{text-align:left;direction:ltr}
+
+/* ---------------- day ring ---------------- */
+.daycard{padding:18px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;
+  background:
+    radial-gradient(130% 110% at 50% -20%, color-mix(in srgb, var(--green-600) 9%, transparent) 0%, transparent 62%),
+    var(--surface);
+}
+.dayring{position:relative;width:min(252px,68vw);aspect-ratio:1}
+.dayring__svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dayring__track{fill:none;stroke:var(--surface-2);stroke-width:9}
+.dayring__fill{
+  fill:none;stroke:url(#dayGrad);stroke-width:9;stroke-linecap:round;
+  transition:stroke-dasharray 1s linear;
+}
+#dayGrad stop:first-child{stop-color:var(--green-600)}
+#dayGrad stop:last-child{stop-color:var(--gold)}
+.dayring__mark{fill:var(--line-strong)}
+.dayring__mark--past{fill:var(--green-600);opacity:.55}
+.dayring__mark--now{fill:var(--gold)}
+.dayring__center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;text-align:center;padding:0 18px;
+}
+.dayring__label{font-size:11px;color:var(--muted);font-weight:500}
+.dayring__name{font-size:22px;font-weight:600;color:var(--green-700);line-height:1.25}
+.dayring__time{font-size:36px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;direction:ltr}
+.dayring__count{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:2px}
+.daycard__foot{
+  font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;
+}
+.daycard__foot b{color:var(--green-700);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------------- fast card ---------------- */
+.big{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr}
+.fast__ring{position:relative;width:46px;height:46px;flex:0 0 auto}
+.fast__ring svg{width:46px;height:46px;transform:rotate(-90deg)}
+.fast__ring span{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500;
+}
+.ring-bg{fill:none;stroke:var(--surface-2);stroke-width:6}
+.ring-fg{fill:none;stroke:var(--green-600);stroke-width:6;stroke-linecap:round;stroke-dasharray:0 999;transition:stroke-dasharray .8s var(--ease)}
+.count-note{margin-top:12px;font-size:12px;color:var(--ink-soft);text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---------------- prayer list ---------------- */
+.prayer-list li{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--line);
+}
+.prayer-list li:last-child{border-bottom:0}
+.pl__name{font-weight:500;flex:1}
+.pl__time{font-variant-numeric:tabular-nums;color:var(--ink-soft);font-size:14px;min-width:54px;text-align:left;direction:ltr;unicode-bidi:isolate}
+.pl__state{font-size:11px;color:var(--muted);min-width:20px;text-align:left}
+.pl__tick{
+  width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line-strong);
+  background:transparent;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;
+  transition:background var(--fast) var(--ease), border-color var(--fast) var(--ease), transform 120ms var(--ease);
+}
+.pl__tick svg{width:14px;height:14px;opacity:0;color:var(--on-green);transition:opacity var(--fast) var(--ease)}
+.pl__tick.is-on{background:var(--green-700);border-color:var(--green-700)}
+.pl__tick.is-on svg{opacity:1}
+.pl__tick:active{transform:scale(.9)}
+.pl__tick.is-pop{animation:pop 260ms var(--ease)}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.is-next .pl__name{color:var(--green-700);font-weight:600}
+.is-next .pl__time{color:var(--green-700);font-weight:600}
+
+/* ---------------- rings ---------------- */
+.ring-wrap{position:relative;width:92px;height:92px;flex:0 0 auto}
+.ring{width:92px;height:92px;transform:rotate(-90deg)}
+.ring-bg{stroke-width:8}
+.ring-fg{stroke-width:8}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;gap:1px}
+.ring-center span{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.ring-center small{font-size:10px;color:var(--muted)}
+
+/* ---------------- stats ---------------- */
+.stats{display:flex;gap:8px}
+.stat{flex:1;text-align:center;background:var(--surface-2);border-radius:var(--r-md);padding:9px 4px}
+.stat__num{display:block;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat__lbl{display:block;font-size:10.5px;color:var(--muted)}
+.progress-line{height:7px;border-radius:999px;background:var(--surface-2);margin-top:14px;overflow:hidden}
+.progress-line>div{height:100%;width:0;background:linear-gradient(90deg,var(--green-600),var(--green-700));border-radius:999px;transition:width .6s var(--ease)}
+
+/* ---------------- buttons ---------------- */
+.btn{
+  border:1px solid transparent;border-radius:12px;padding:10px 16px;font-weight:600;font-size:14px;
+  background:var(--surface-2);cursor:pointer;
+  transition:transform 120ms var(--ease), filter var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.btn:active{transform:scale(.975)}
+.btn--primary{background:var(--green-700);color:var(--on-green)}
+.btn--primary:hover{filter:brightness(1.06)}
+.btn--ghost{background:transparent;border-color:var(--line-strong);color:var(--ink-soft)}
+.btn--sm{padding:8px 12px;font-size:12.5px;border-radius:10px}
+.btn--full{width:100%}
+.btn--icon{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1}
+.btn--danger{color:var(--danger);border-color:color-mix(in srgb, var(--danger) 35%, var(--line))}
+.link{background:none;border:0;color:var(--green-700);font-size:12.5px;font-weight:600;cursor:pointer;padding:4px}
+
+/* ---------------- times list ---------------- */
+.times li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.times li:last-child{border-bottom:0}
+.times__name{font-weight:500}
+.times__sub{font-size:10.5px;color:var(--muted);margin-inline-start:6px;font-weight:400}
+.times__val{font-variant-numeric:tabular-nums;direction:ltr;font-size:14px;color:var(--ink-soft)}
+.times li.is-next{color:var(--green-700)}
+.times li.is-next .times__val{font-weight:600;color:var(--green-700)}
+
+/* ---------------- tracking ---------------- */
+.streak{
+  background:var(--gold-soft);color:var(--gold);border-radius:999px;
+  padding:4px 11px;font-size:11.5px;font-weight:600;
+}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.track__btn{
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;
+  border-radius:14px;border:1.5px solid var(--line);background:transparent;cursor:pointer;
+  transition:background var(--fast) var(--ease), border-color var(--fast) var(--ease), transform 120ms var(--ease);
+}
+.track__btn:active{transform:scale(.96)}
+.track__btn.is-on{background:var(--green-100);border-color:var(--green-600)}
+.track__btn.is-on .track__dot{background:var(--green-700);border-color:var(--green-700)}
+.track__btn.is-on .track__dot svg{opacity:1}
+.track__dot{
+  width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-strong);
+  display:grid;place-items:center;transition:background var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.track__dot svg{width:13px;height:13px;color:var(--on-green);opacity:0;transition:opacity var(--fast) var(--ease)}
+.track__lbl{font-size:11.5px;font-weight:500}
+
+.heat{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;direction:rtl}
+.heat__cell{aspect-ratio:1;border-radius:5px;background:var(--surface-2);transition:background var(--fast) var(--ease)}
+.heat__cell--1{background:color-mix(in srgb, var(--green-600) 22%, var(--surface-2))}
+.heat__cell--2{background:color-mix(in srgb, var(--green-600) 40%, var(--surface-2))}
+.heat__cell--3{background:color-mix(in srgb, var(--green-600) 60%, var(--surface-2))}
+.heat__cell--4{background:color-mix(in srgb, var(--green-600) 80%, var(--surface-2))}
+.heat__cell--5{background:var(--green-700)}
+.legend{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px}
+.legend .heat__cell{width:11px;height:11px;aspect-ratio:auto;display:inline-block}
+
+/* ---------------- segmented ---------------- */
+.seg{display:flex;gap:3px;background:var(--surface-2);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg--sm{margin-bottom:0}
+.seg__btn{
+  flex:1;border:0;background:transparent;border-radius:9px;padding:7px 4px;
+  font-size:12.5px;color:var(--muted);cursor:pointer;font-weight:500;
+  transition:background var(--fast) var(--ease), color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.seg__btn.is-on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow-sm)}
+
+/* ---------------- logging ---------------- */
+.logrow{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 14px}
+.logrow--sm{margin:0;gap:8px}
+.logrow__val{font-size:25px;font-weight:600;min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+.logrow--sm .logrow__val{font-size:19px;min-width:38px}
+.logrow--sm .btn--icon{width:34px;height:34px;font-size:17px}
+
+/* ---------------- inputs ---------------- */
+select.input,input.input{
+  width:100%;appearance:none;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;font-size:14px;color:var(--ink);font-family:inherit;
+  transition:border-color var(--fast) var(--ease);
+}
+select.input:focus,input.input:focus{border-color:var(--green-600);outline:none}
+.selectwrap{position:relative;margin-top:12px}
+#surahSelect{width:100%;appearance:none;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:12px;padding:11px 34px 11px 12px;font-size:14px;color:var(--ink);font-family:inherit;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2390a79b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 12px center}
+#surahSelect:focus{border-color:var(--green-600);outline:none}
+.input--full{margin-top:4px}
+.field{flex:1;display:block}
+.field .label{display:block;margin-bottom:6px}
+
+/* ---------------- reader ---------------- */
+.reader{
+  margin-top:12px;max-height:56vh;overflow-y:auto;padding:16px 14px;
+  background:var(--surface-2);border-radius:var(--r-md);
+  font-family:var(--font-quran);font-size:25px;line-height:2.15;text-align:right;
+  -webkit-overflow-scrolling:touch;
+}
+.reader__basmala{text-align:center;font-size:23px;margin:0 0 12px;color:var(--green-700)}
+.reader__ayah{display:inline;word-spacing:.04em}
+.reader__num{
+  display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 4px;margin:0 4px;
+  border-radius:50%;border:1px solid color-mix(in srgb, var(--gold) 50%, transparent);
+  color:var(--gold);font-family:var(--font-ui);font-size:10.5px;vertical-align:middle;
+  font-variant-numeric:tabular-nums;font-weight:500;
+}
+.reader__foot{margin-top:10px}
+.reader__head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.reader__title{font-weight:600;font-size:14px}
+.reader__meta{font-size:11px;color:var(--muted)}
+
+/* ---------------- ramadan ---------------- */
+.card--ramadan{
+  background:
+    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--gold) 12%, transparent) 0%, transparent 60%),
+    var(--surface);
+}
+.rmd__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rmd__day{font-size:27px;font-weight:600;line-height:1.25;color:var(--green-700)}
+.rmd__meta{text-align:left;font-size:12px;color:var(--ink-soft);line-height:1.7}
+.rmd__note{margin-top:12px;font-size:12.5px;color:var(--ink-soft);background:var(--surface-2);border-radius:12px;padding:10px 12px}
+
+.fastgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.fastgrid__d{
+  aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);background:transparent;
+  display:grid;place-items:center;font-size:12.5px;font-weight:500;cursor:pointer;
+  font-variant-numeric:tabular-nums;color:var(--muted);position:relative;
+  transition:background var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease);
+}
+.fastgrid__d:active{transform:scale(.94)}
+.fastgrid__d.is-on{background:var(--green-700);border-color:var(--green-700);color:var(--on-green)}
+.fastgrid__d.is-today{outline:2px solid var(--gold);outline-offset:1px}
+.fastgrid__d:disabled{opacity:.4;cursor:default}
+
+.duas{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.dua{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface-2)}
+.dua__btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:none;border:0;padding:12px 14px;cursor:pointer;text-align:right;
+}
+.dua__title{font-weight:600;font-size:13.5px}
+.dua__chev{transition:transform var(--mid) var(--ease);color:var(--muted);flex:0 0 auto}
+.dua.is-open .dua__chev{transform:rotate(180deg)}
+.dua__body{padding:0 14px 14px;display:none}
+.dua.is-open .dua__body{display:block;animation:viewIn var(--mid) var(--ease)}
+.dua__ar{font-family:var(--font-quran);font-size:21px;line-height:2;margin-bottom:8px}
+.dua__tr{font-size:12.5px;color:var(--ink-soft);font-style:italic;direction:ltr;text-align:left;margin-bottom:8px;line-height:1.65}
+.dua__mean{font-size:13px;margin-bottom:6px}
+.dua__src{font-size:11px;color:var(--muted)}
+
+/* ---------------- quote ---------------- */
+.card--quote{background:var(--green-100);border-color:transparent;text-align:center}
+.ayah{font-family:var(--font-quran);font-size:20px;line-height:2;color:var(--ink)}
+.ayah__ref{font-size:11.5px;color:var(--muted);margin-top:8px}
+
+/* ---------------- quiet note (Sha'ban) ---------------- */
+.card--quiet{
+  display:flex;align-items:center;gap:8px;padding:11px 14px;
+  background:var(--surface-2);border-color:transparent;
+}
+.quiet__label{font-size:11.5px;font-weight:600;color:var(--gold);flex:0 0 auto}
+.quiet__text{font-size:12px;color:var(--ink-soft);line-height:1.5}
+
+/* ---------------- fasting calendar ---------------- */
+.monthnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.monthnav__label{font-size:13px;font-weight:600;color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;direction:rtl}
+.cal__wd{text-align:center;font-size:10px;color:var(--muted);padding-bottom:2px}
+.cal__pad{aspect-ratio:1}
+.cal__d{
+  aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:transparent;
+  display:grid;place-items:center;font-size:12px;font-weight:500;cursor:pointer;
+  font-variant-numeric:tabular-nums;color:var(--muted);
+  transition:background var(--fast) var(--ease),border-color var(--fast) var(--ease),color var(--fast) var(--ease),transform 120ms var(--ease);
+}
+.cal__d:active{transform:scale(.93)}
+.cal__d:disabled{opacity:.32;cursor:default}
+.cal__d.is-sunnah{border-color:color-mix(in srgb, var(--gold) 55%, var(--line));color:var(--ink-soft)}
+.cal__d.is-ramadan{border-color:color-mix(in srgb, var(--green-600) 45%, var(--line))}
+.cal__d.is-on{background:var(--green-700);border-color:var(--green-700);color:var(--on-green)}
+.cal__d.is-on-vol{background:color-mix(in srgb, var(--gold) 80%, var(--surface));border-color:transparent;color:#241f13}
+.cal__d.is-today{outline:2px solid var(--gold);outline-offset:1px}
+.cal__key{width:11px;height:11px;border-radius:4px;display:inline-block;border:1px solid var(--line)}
+.cal__key--sunnah{border-color:color-mix(in srgb, var(--gold) 55%, var(--line))}
+.cal__key--ramadan{border-color:color-mix(in srgb, var(--green-600) 45%, var(--line))}
+.cal__key--on{background:var(--green-700);border-color:transparent}
+
+/* ---------------- tabbar ---------------- */
+.tabbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  display:flex;justify-content:space-around;align-items:stretch;
+  height:calc(var(--tab-h) + var(--safe-b));padding-bottom:var(--safe-b);
+  background:color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border-top:1px solid var(--line);
+  max-width:520px;margin:0 auto;
+  transition:bottom var(--mid) var(--ease);
+}
+.tab{
+  flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--muted);font-size:9.5px;cursor:pointer;padding:6px 0 5px;font-weight:500;
+  transition:color var(--fast) var(--ease), transform 120ms var(--ease);
+}
+.tab svg{width:19px;height:19px;transition:transform var(--mid) var(--ease)}
+.tab.is-on{color:var(--green-700);font-weight:600}
+.tab.is-on svg{transform:translateY(-1px)}
+.tab:active{transform:scale(.94)}
+
+/* ---------------- toast ---------------- */
+.toast{
+  position:fixed;bottom:calc(var(--tab-h) + var(--safe-b) + 14px);left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:var(--green-900);color:var(--on-green);
+  padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:500;
+  opacity:0;pointer-events:none;transition:opacity var(--fast) var(--ease), transform var(--mid) var(--ease);
+  z-index:50;max-width:88vw;text-align:center;box-shadow:var(--shadow-md);
+}
+.toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------------- host badge ---------------- */
+body.has-host-badge .tabbar{bottom:var(--host-badge-h)}
+body.has-host-badge .tabbar::after{
+  content:'';position:absolute;left:0;right:0;top:100%;height:var(--host-badge-h);
+  background:var(--surface);
+}
+body.has-host-badge .app{padding-bottom:calc(var(--tab-h) + var(--safe-b) + var(--host-badge-h) + 6px)}
+body.has-host-badge .toast{bottom:calc(var(--tab-h) + var(--safe-b) + var(--host-badge-h) + 12px)}
+
+/* ---------------- small screens ---------------- */
+@media (max-width:380px){
+  .main{padding:2px 10px 6px}
+  .card{padding:14px}
+  .dayring{width:min(228px,66vw)}
+  .dayring__time{font-size:32px}
+  .dayring__name{font-size:20px}
+  .ring-wrap{width:82px;height:82px}
+  .ring{width:82px;height:82px}
+  .track{gap:5px}
+  .track__lbl{font-size:10.5px}
+  .reader{font-size:23px}
+  .seg__btn{font-size:11.5px;padding:7px 2px}
+  .tab{font-size:9px}
+  .tab svg{width:18px;height:18px}
+  .times__val{font-size:13.5px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ---------------- install to home screen ---------------- */
+.steps{margin:10px 0 6px;padding-inline-start:18px;font-size:12.5px;line-height:1.95;color:var(--muted)}
+.steps li{margin:0}
+
+/* ---------------- prayer notifications ---------------- */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip-btn{border:1px solid var(--line-strong);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.chip-btn.is-on{background:var(--green-100);border-color:var(--green-600);color:var(--ink);font-weight:600}
+
+/* ---------------- qibla ---------------- */
+.qibla{display:flex;gap:16px;align-items:center;margin-top:4px}
+.qibla__dial{position:relative;flex:0 0 auto;width:104px;height:104px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface-2);display:grid;place-items:center}
+.qibla__dial::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed var(--line-strong);opacity:.65}
+.qibla__n{position:absolute;top:5px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:var(--muted)}
+.qibla__needle{position:absolute;inset:0;display:grid;place-items:center;transition:transform .2s ease}
+.qibla__arrow{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:34px solid var(--green-700);margin-bottom:16px}
+.qibla__dial.is-live{border-color:var(--green-600)}
+.card--install{background:var(--surface-2);border-color:transparent}

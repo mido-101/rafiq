@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رفيق — مواقيت الصلاة وورد القرآن</title>
+<meta name="description" content="رفيق: مواقيت الصلاة، متابعة الصلوات الخمس، ورد القرآن، سجل الصيام، وأدعية مأثورة — على مدار السنة. بلا حساب، وبياناتك تبقى على جهازك.">
+<meta name="theme-color" content="#0d5c46">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رفيق">
+<link rel="preload" href="fonts/ui-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ui-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar__main">
+      <span class="topbar__hijri" id="hijriDate">…</span>
+      <span class="topbar__greg" id="gregDate"></span>
+    </div>
+    <button class="chip" id="locChip" type="button" aria-label="تغيير الموقع">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="chip__icon"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span id="locLabel">جارٍ التحديد…</span>
+    </button>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ================= اليوم ================= -->
+    <section class="view" id="view-today" aria-labelledby="tab-today">
+      <div class="card daycard" id="nextCard">
+        <div class="dayring">
+          <svg viewBox="0 0 240 240" class="dayring__svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="dayGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%"/>
+                <stop offset="100%"/>
+              </linearGradient>
+            </defs>
+            <circle class="dayring__track" cx="120" cy="120" r="104"/>
+            <circle class="dayring__fill" id="dayRingFill" cx="120" cy="120" r="104"/>
+            <g id="dayRingMarks"></g>
+          </svg>
+          <div class="dayring__center">
+            <div class="dayring__label" id="nextLabel">الصلاة القادمة</div>
+            <div class="dayring__name" id="nextName">—</div>
+            <div class="dayring__time" id="nextTime">--:--</div>
+            <div class="dayring__count" id="nextCountdown">—</div>
+          </div>
+        </div>
+        <div class="daycard__foot" id="dayFoot"></div>
+      </div>
+
+      <div class="card" id="iftarCard" hidden>
+        <div class="row row--between">
+          <div>
+            <div class="label" id="fastLabel">الإمساك</div>
+            <div class="big" id="fastTime">--:--</div>
+          </div>
+          <div class="fast__ring">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" id="fastRing"/></svg>
+            <span id="fastPct">0%</span>
+          </div>
+          <div class="t-left">
+            <div class="label" id="iftarLabel">الإفطار</div>
+            <div class="big" id="iftarTime">--:--</div>
+          </div>
+        </div>
+        <div class="count-note" id="fastNote"></div>
+      </div>
+
+      <div class="card card--quiet" id="shaabanCard" hidden>
+        <span class="quiet__label">رمضان</span>
+        <span class="quiet__text" id="shaabanNote"></span>
+      </div>
+
+      <div class="card">
+        <div class="row row--between card__head">
+          <h2 class="h2">صلوات اليوم</h2>
+          <span class="muted small" id="prayedCount">0 / 5</span>
+        </div>
+        <ul class="prayer-list" id="todayPrayers"></ul>
+      </div>
+
+      <div class="card">
+        <div class="row row--between card__head">
+          <h2 class="h2">ورد اليوم</h2>
+          <span class="muted small" id="quranTodayLabel">0 صفحة</span>
+        </div>
+        <div class="row row--gap">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true" class="ring">
+              <circle cx="60" cy="60" r="52" class="ring-bg"/>
+              <circle cx="60" cy="60" r="52" class="ring-fg" id="todayRing"/>
+            </svg>
+            <div class="ring-center"><span id="todayRingNum">0</span><small>صفحة</small></div>
+          </div>
+          <div class="grow">
+            <div class="muted small">الهدف اليومي: <span id="dailyTargetLabel">4</span> صفحات</div>
+            <div class="muted small" id="quranWhere">—</div>
+            <button class="btn btn--primary btn--sm" id="quickLog" type="button">تسجيل الورد</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card--install" id="installCard" hidden>
+        <h2 class="h2">ثبّت رفيق على شاشتك الرئيسية</h2>
+        <p class="muted small">يفتح كتطبيق لوحده، ويشتغل بدون إنترنت، وعلى الآيفون التنبيهات ما تشتغلش غير بعد التثبيت.</p>
+        <ol class="steps" id="installSteps" hidden>
+          <li>اضغط زر المشاركة في سفاري (المربع اللي فيه سهم لفوق).</li>
+          <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
+          <li>اضغط «إضافة».</li>
+        </ol>
+        <div class="row row--gap mt">
+          <button class="btn btn--primary btn--sm" id="installBtn" type="button">تثبيت التطبيق</button>
+          <button class="link" id="installDismiss" type="button">لاحقًا</button>
+        </div>
+      </div>
+
+      <div class="card card--quote" id="quoteCard">
+        <div class="ayah" id="quoteText">—</div>
+        <div class="ayah__ref" id="quoteRef"></div>
+      </div>
+    </section>
+
+    <!-- ================= الصلاة ================= -->
+    <section class="view" id="view-prayer" aria-labelledby="tab-prayer" hidden>
+      <div class="card">
+        <div class="row row--between card__head">
+          <h2 class="h2">مواقيت اليوم</h2>
+          <button class="link" id="openSettingsFromPrayer" type="button">تغيير الطريقة</button>
+        </div>
+        <ul class="times" id="timesList"></ul>
+        <p class="fineprint" id="methodNote"></p>
+      </div>
+
+      <div class="card">
+        <div class="row row--between card__head">
+          <h2 class="h2">متابعة الصلوات</h2>
+          <span class="streak" id="streakBadge">0 يوم</span>
+        </div>
+        <div class="track" id="prayerTrack"></div>
+        <p class="fineprint" id="trackNote"></p>
+      </div>
+
+      <div class="card" id="qiblaCard">
+        <div class="row row--between card__head">
+          <h2 class="h2">القبلة</h2>
+          <span class="muted small" id="qiblaBearing">—</span>
+        </div>
+        <div class="qibla">
+          <div class="qibla__dial" id="qiblaDial">
+            <span class="qibla__n">ش</span>
+            <div class="qibla__needle" id="qiblaNeedle"><span class="qibla__arrow"></span></div>
+          </div>
+          <div class="grow">
+            <p class="muted small" id="qiblaText">—</p>
+            <button class="btn btn--ghost btn--sm" id="qiblaCompass" type="button">تشغيل البوصلة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="h2">آخر ٣٠ يومًا</h2>
+        <div class="heat" id="prayerHeat"></div>
+        <div class="legend muted small"><span class="heat__cell heat__cell--0"></span> لا شيء <span class="heat__cell heat__cell--3"></span> ٣ <span class="heat__cell heat__cell--5"></span> ٥</div>
+      </div>
+    </section>
+
+    <!-- ================= القرآن ================= -->
+    <section class="view" id="view-quran" aria-labelledby="tab-quran" hidden>
+      <div class="card">
+        <div class="row row--between card__head">
+          <h2 class="h2">تقدّم الورد</h2>
+          <span class="muted small" id="quranPctLabel">0%</span>
+        </div>
+        <div class="row row--gap">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 120 120" aria-hidden="true" class="ring">
+              <circle cx="60" cy="60" r="52" class="ring-bg"/>
+              <circle cx="60" cy="60" r="52" class="ring-fg" id="quranRing"/>
+            </svg>
+            <div class="ring-center"><span id="quranRingNum">0</span><small>%</small></div>
+          </div>
+          <div class="grow stats">
+            <div class="stat"><span class="stat__num" id="statPage">1</span><span class="stat__lbl">الصفحة</span></div>
+            <div class="stat"><span class="stat__num" id="statJuz">1</span><span class="stat__lbl">الجزء</span></div>
+            <div class="stat"><span class="stat__num" id="statSurah">1</span><span class="stat__lbl">السورة</span></div>
+          </div>
+        </div>
+        <div class="progress-line"><div id="quranBar"></div></div>
+        <p class="fineprint" id="quranRemaining">—</p>
+      </div>
+
+      <div class="card">
+        <h2 class="h2">تسجيل ورد اليوم</h2>
+        <div class="seg" id="logMode">
+          <button class="seg__btn is-on" data-mode="pages" type="button">صفحات</button>
+          <button class="seg__btn" data-mode="toPage" type="button">حتى صفحة</button>
+          <button class="seg__btn" data-mode="surah" type="button">سورة</button>
+          <button class="seg__btn" data-mode="juz" type="button">جزء</button>
+        </div>
+        <div class="logrow">
+          <button class="btn btn--ghost btn--icon" id="logMinus" type="button" aria-label="أقل">−</button>
+          <div class="logrow__val" id="logVal">4</div>
+          <button class="btn btn--ghost btn--icon" id="logPlus" type="button" aria-label="أكثر">+</button>
+        </div>
+        <button class="btn btn--primary btn--full" id="logSubmit" type="button">تسجيل</button>
+        <p class="fineprint" id="logHint"></p>
+      </div>
+
+      <div class="card">
+        <div class="row row--between card__head">
+          <h2 class="h2">المصحف</h2>
+          <div class="seg seg--sm" id="readerMode">
+            <button class="seg__btn is-on" data-rmode="surah" type="button">سورة</button>
+            <button class="seg__btn" data-rmode="page" type="button">صفحة</button>
+          </div>
+        </div>
+        <div class="selectwrap">
+          <select id="surahSelect" aria-label="اختر السورة"></select>
+          <select id="pageSelect" aria-label="اختر الصفحة" hidden></select>
+        </div>
+        <div class="reader" id="reader" tabindex="0"><p class="muted">جارٍ تحميل النص…</p></div>
+        <div class="row row--between reader__foot">
+          <button class="btn btn--ghost btn--sm" id="readerPrev" type="button">السابق</button>
+          <button class="btn btn--ghost btn--sm" id="readerMark" type="button">أنا هنا</button>
+          <button class="btn btn--ghost btn--sm" id="readerNext" type="button">التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= الصيام ================= -->
+    <section class="view" id="view-fasting" aria-labelledby="tab-fasting" hidden>
+      <div class="card card--ramadan">
+        <div class="rmd__top">
+          <div>
+            <div class="label" id="fastStatusLabel">الصيام</div>
+            <div class="rmd__day" id="fastStatusDay">—</div>
+          </div>
+          <div class="rmd__meta" id="fastStatusMeta"></div>
+        </div>
+        <div class="rmd__note" id="fastStatusNote"></div>
+        <p class="fineprint" id="fastHijriNote">التواريخ الهجرية على تقويم أم القرى المحسوب، وقد تختلف يومًا عن رؤية الهلال المحلية.</p>
+      </div>
+
+      <div class="card">
+        <div class="row row--between card__head">
+          <h2 class="h2">سجل الصيام</h2>
+          <span class="muted small" id="fastTotals">—</span>
+        </div>
+        <div class="monthnav">
+          <button class="btn btn--ghost btn--icon" id="fastPrev" type="button" aria-label="الشهر السابق">›</button>
+          <span class="monthnav__label" id="fastMonthLabel">—</span>
+          <button class="btn btn--ghost btn--icon" id="fastNext" type="button" aria-label="الشهر التالي">‹</button>
+        </div>
+        <div class="cal" id="fastCal"></div>
+        <div class="legend muted small">
+          <span class="cal__key cal__key--sunnah"></span> يوم تطوّع
+          <span class="cal__key cal__key--ramadan"></span> رمضان
+          <span class="cal__key cal__key--on"></span> صمته
+        </div>
+        <p class="fineprint">اضغط على اليوم لتسجيل صيامه. يُحفظ على جهازك فقط.</p>
+      </div>
+
+      <div class="card" id="qadrCard" hidden>
+        <h2 class="h2">ليلة القدر</h2>
+        <p class="muted small" id="qadrNote">—</p>
+      </div>
+    </section>
+
+    <!-- ================= أدعية ================= -->
+    <section class="view" id="view-duas" aria-labelledby="tab-duas" hidden>
+      <div class="card">
+        <div class="row row--between card__head">
+          <h2 class="h2">أدعية</h2>
+          <span class="muted small" id="duaCount">—</span>
+        </div>
+        <div class="seg" id="duaFilter">
+          <button class="seg__btn is-on" data-duag="all" type="button">الكل</button>
+          <button class="seg__btn" data-duag="general" type="button">عامة</button>
+          <button class="seg__btn" data-duag="ramadan" type="button">رمضان</button>
+        </div>
+        <p class="fineprint">كل دعاء مذكور بمصدره، وما لم يثبت لفظه لم يُدرج.</p>
+      </div>
+      <div class="card">
+        <div id="duaList" class="duas"></div>
+      </div>
+    </section>
+
+    <!-- ================= الإعدادات ================= -->
+    <section class="view" id="view-settings" aria-labelledby="tab-settings" hidden>
+      <div class="card">
+        <h2 class="h2">الموقع</h2>
+        <div class="row row--gap">
+          <button class="btn btn--primary btn--sm" id="useGeo" type="button">استخدم موقعي</button>
+          <button class="btn btn--ghost btn--sm" id="pickCityBtn" type="button">اختر مدينة</button>
+        </div>
+        <div class="selectwrap" id="cityWrap" hidden>
+          <select id="citySelect" aria-label="المدينة"></select>
+        </div>
+        <div class="row row--gap" id="customWrap" hidden>
+          <input id="customLat" type="number" step="0.0001" inputmode="decimal" placeholder="خط العرض" class="input">
+          <input id="customLng" type="number" step="0.0001" inputmode="decimal" placeholder="خط الطول" class="input">
+          <input id="customTz" type="text" placeholder="المنطقة الزمنية (Asia/Dubai)" class="input">
+        </div>
+        <button class="btn btn--ghost btn--sm" id="saveCustom" type="button" hidden>حفظ الإحداثيات</button>
+        <p class="fineprint" id="locStatus">—</p>
+      </div>
+
+      <div class="card">
+        <h2 class="h2">طريقة حساب المواقيت</h2>
+        <select id="methodSelect" class="input input--full" aria-label="طريقة الحساب"></select>
+        <div class="row row--gap mt">
+          <label class="field">
+            <span class="label">مذهب العصر</span>
+            <select id="asrSelect" class="input">
+              <option value="shafi">الجمهور (شافعي)</option>
+              <option value="hanafi">الحنفي</option>
+            </select>
+          </label>
+        </div>
+        <p class="fineprint" id="methodExplain"></p>
+      </div>
+
+      <div class="card">
+        <h2 class="h2">الورد اليومي</h2>
+        <div class="row row--between">
+          <span class="muted small">عدد الصفحات في اليوم</span>
+          <div class="logrow logrow--sm">
+            <button class="btn btn--ghost btn--icon" id="targetMinus" type="button" aria-label="أقل">−</button>
+            <div class="logrow__val" id="targetVal">4</div>
+            <button class="btn btn--ghost btn--icon" id="targetPlus" type="button" aria-label="أكثر">+</button>
+          </div>
+        </div>
+        <p class="fineprint" id="targetNote">—</p>
+      </div>
+
+      <div class="card" id="notifCard">
+        <h2 class="h2">تنبيهات الصلاة</h2>
+        <p class="muted small" id="notifStatus">—</p>
+        <button class="btn btn--primary btn--sm" id="notifToggle" type="button">تشغيل التنبيهات</button>
+        <div id="notifOpts" hidden>
+          <div class="mt">
+            <span class="label">قبل الصلاة بـ</span>
+            <div class="seg" id="leadSeg" role="group" aria-label="وقت التنبيه">
+              <button class="seg__btn" type="button" data-lead="0" aria-pressed="false">في وقتها</button>
+              <button class="seg__btn" type="button" data-lead="5" aria-pressed="false">5 د</button>
+              <button class="seg__btn is-on" type="button" data-lead="10" aria-pressed="true">10 د</button>
+              <button class="seg__btn" type="button" data-lead="15" aria-pressed="false">15 د</button>
+            </div>
+          </div>
+          <div class="mt">
+            <span class="label">الصلوات</span>
+            <div class="chips" id="notifPrayers">
+              <button class="chip-btn is-on" type="button" data-prayer="fajr" aria-pressed="true">الفجر</button>
+              <button class="chip-btn is-on" type="button" data-prayer="dhuhr" aria-pressed="true">الظهر</button>
+              <button class="chip-btn is-on" type="button" data-prayer="asr" aria-pressed="true">العصر</button>
+              <button class="chip-btn is-on" type="button" data-prayer="maghrib" aria-pressed="true">المغرب</button>
+              <button class="chip-btn is-on" type="button" data-prayer="isha" aria-pressed="true">العشاء</button>
+            </div>
+          </div>
+          <button class="btn btn--ghost btn--sm mt" id="notifTest" type="button">إرسال تنبيه تجريبي</button>
+        </div>
+        <p class="fineprint">المواقيت اللي توصل في التنبيه هي نفسها المحسوبة في التطبيق، من موقعك وطريقة الحساب المختارة. على الآيفون لازم التطبيق يكون مثبّت على الشاشة الرئيسية الأول.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="h2">البيانات</h2>
+        <p class="muted small">كل ما تسجّله محفوظ في هذا الجهاز فقط. لا حساب، ولا خادم، ولا تتبّع.</p>
+        <div class="row row--gap mt">
+          <button class="btn btn--ghost btn--sm" id="exportBtn" type="button">تصدير نسخة</button>
+          <button class="btn btn--ghost btn--sm btn--danger" id="resetBtn" type="button">حذف كل البيانات</button>
+        </div>
+      </div>
+
+      <div class="card card--about">
+        <h2 class="h2">عن التطبيق</h2>
+        <p class="muted small">رفيق تطبيق يومي: مواقيت الصلاة، ومتابعة الصلوات الخمس، وورد القرآن، وسجل الصيام، وأدعية مأثورة — على مدار السنة، ورمضان في موسمه.</p>
+        <p class="muted small">نص القرآن الكريم (الرسم العثماني) من مشروع تنزيل — tanzil.net — بترخيص CC BY 3.0، وقد قوبل حرفًا بحرف مع مصدرين آخرين (alquran.cloud وQuran.com API): ١١٤ سورة، ٦٢٣٦ آية، ٣٠ جزءًا، ٦٠٤ صفحات.</p>
+        <p class="muted small">مواقيت الصلاة تُحسب فلكيًا على الجهاز نفسه (خوارزمية الشمس)، ويمكنك اختيار طريقة الحساب ومذهب العصر.</p>
+        <p class="muted small">الأدعية والأحاديث مذكورة بمصدرها؛ وما لم يثبت لفظه لم يُدرج.</p>
+        <p class="fineprint" id="buildStamp"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="الأقسام">
+    <button class="tab is-on" id="tab-today" data-view="today" role="tab" aria-selected="true" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 4.2a4.8 4.8 0 1 1-4.8 4.8A4.8 4.8 0 0 1 12 7.2z"/></svg>
+      <span>اليوم</span>
+    </button>
+    <button class="tab" id="tab-prayer" data-view="prayer" role="tab" aria-selected="false" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v13h6v-6h6v6h6V7z"/></svg>
+      <span>الصلاة</span>
+    </button>
+    <button class="tab" id="tab-quran" data-view="quran" role="tab" aria-selected="false" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zm16 0h-3a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h3z"/></svg>
+      <span>القرآن</span>
+    </button>
+    <button class="tab" id="tab-fasting" data-view="fasting" role="tab" aria-selected="false" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3a9 9 0 1 0 5.5 8.2A7 7 0 0 1 15.5 3z"/></svg>
+      <span>الصيام</span>
+    </button>
+    <button class="tab" id="tab-duas" data-view="duas" role="tab" aria-selected="false" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c.6 3.6 1.9 5.9 3.4 7.2 1.3 1.1 3.4 1.9 6.4 2.6-3 .7-5.1 1.5-6.4 2.6-1.5 1.3-2.8 3.6-3.4 7.2-.6-3.6-1.9-5.9-3.4-7.2-1.3-1.1-3.4-1.9-6.4-2.6 3-.7 5.1-1.5 6.4-2.6 1.5-1.3 2.8-3.6 3.4-7.2z"/></svg>
+      <span>أدعية</span>
+    </button>
+    <button class="tab" id="tab-settings" data-view="settings" role="tab" aria-selected="false" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9.2a3 3 0 0 1 5.6 0H21a1 1 0 0 1 0 2h-3.2a3 3 0 0 1-5.6 0H3a1 1 0 0 1 0-2zm18 8H11.8a3 3 0 0 0-5.6 0H3a1 1 0 0 0 0 2h3.2a3 3 0 0 0 5.6 0H21a1 1 0 0 0 0-2zM9 17.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6-8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+
+/data/quran.json
+  Cache-Control: public, max-age=604800
+
+/data/quran.json.gz
+  Cache-Control: public, max-age=604800
+  Content-Type: application/gzip
+
+/icons/*
+  Cache-Control: public, max-age=604800
